@@ -34,6 +34,11 @@ class Fragrance:
         rand = random.choice(fragrances)
         return rand
 
+    @staticmethod
+    def sortByName(fragrances: list["Fragrance"]):
+        sortedList = sorted(fragrances, key=lambda item: item.name)
+        return sortedList
+
 if __name__ == "__main__":
     fragrances = []
     with open("fragrances.csv", "r", encoding="UTF-8") as file:
@@ -48,10 +53,12 @@ if __name__ == "__main__":
             )
 
     total = 0.0
+    sortedList = Fragrance.sortByName(fragrances)
+
     print(f"\n---Fragrances in Collection ---\n")
-    for item in fragrances:
+    for item in sortedList:
         print(
-            f"{item.brand} {item.name} - Cost: {item.price} OMR... Dupe Of: {item.dupeOf}"
+            f"---{item.brand}, {item.name}--- Cost: {item.price} OMR. Dupe Of: {item.dupeOf}"
         )
         total += item.price
 
