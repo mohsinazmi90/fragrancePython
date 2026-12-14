@@ -40,7 +40,7 @@ class Fragrance:
         return sortedList
 
 if __name__ == "__main__":
-    os.chdir("/Users/mohsinazmi/Desktop/pythonrefresher")
+    os.chdir("/Users/mohsinazmi/Desktop/fragrancePython")
     fragrances = []
     with open("fragrances.csv", "r", encoding="UTF-8") as file:
         reader = csv.DictReader(file)
@@ -83,7 +83,7 @@ if __name__ == "__main__":
     availableFragrances = []
 
     if os.path.exists("todaysfragrance.txt") and os.path.getsize("todaysfragrance.txt") > 0:
-        with open("today.txt", "r", encoding="UTF-8") as file:
+        with open("todaysfragrance.txt", "r", encoding="UTF-8") as file:
             content = file.read()
             previous = content.split(",")
             if previous[0] == todaysDate:
