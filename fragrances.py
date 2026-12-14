@@ -82,7 +82,7 @@ if __name__ == "__main__":
     todaysDate = str(date.today())
     availableFragrances = []
 
-    if os.path.exists("today.txt") and os.path.getsize("today.txt") > 0:
+    if os.path.exists("todaysfragrance.txt") and os.path.getsize("todaysfragrance.txt") > 0:
         with open("today.txt", "r", encoding="UTF-8") as file:
             content = file.read()
             previous = content.split(",")
@@ -96,12 +96,12 @@ if __name__ == "__main__":
                         availableFragrances.remove(item)
 
                 rand = Fragrance.randomFragrance(availableFragrances)
-                with open("today.txt", "w", encoding="UTF-8") as file:
+                with open("todaysfragrance.txt", "w", encoding="UTF-8") as file:
                     file.write(f"{todaysDate},{rand.brand},{rand.name}")
                     print(f"{todaysDate}, ---{rand.brand} - {rand.name}---")
     else:
         rand = Fragrance.randomFragrance(fragrances)
-        with open("today.txt", "w", encoding="UTF-8") as file:
+        with open("todaysfragrance.txt", "w", encoding="UTF-8") as file:
             file.write(f"{todaysDate},{rand.brand},{rand.name}")
             print(f"{todaysDate}, ---{rand.brand} - {rand.name}---")
 
