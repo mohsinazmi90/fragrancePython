@@ -40,6 +40,7 @@ class Fragrance:
         return sortedList
 
 if __name__ == "__main__":
+    os.chdir("/Users/mohsinazmi/Desktop/pythonrefresher")
     fragrances = []
     with open("fragrances.csv", "r", encoding="UTF-8") as file:
         reader = csv.DictReader(file)
@@ -86,7 +87,7 @@ if __name__ == "__main__":
             content = file.read()
             previous = content.split(",")
             if previous[0] == todaysDate:
-                print(f"Todays Fragrance: {previous[1]} - {previous[2]}")
+                print(f"Todays Fragrance: ---{previous[1]} - {previous[2]}---")
             else:
                 availableFragrances = []
                 for item in fragrances:
@@ -97,17 +98,10 @@ if __name__ == "__main__":
                 rand = Fragrance.randomFragrance(availableFragrances)
                 with open("today.txt", "w", encoding="UTF-8") as file:
                     file.write(f"{todaysDate},{rand.brand},{rand.name}")
-                    print(f"{todaysDate}, {rand.brand} - {rand.name}")
+                    print(f"{todaysDate}, ---{rand.brand} - {rand.name}---")
     else:
         rand = Fragrance.randomFragrance(fragrances)
         with open("today.txt", "w", encoding="UTF-8") as file:
             file.write(f"{todaysDate},{rand.brand},{rand.name}")
-            print(f"{todaysDate}, {rand.brand} - {rand.name}")
-
-
-
-
-
-
-
+            print(f"{todaysDate}, ---{rand.brand} - {rand.name}---")
 
